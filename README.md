@@ -1,130 +1,88 @@
-# Micell Academy — Digital Learning & Career Masterclass Platform
+# Micell Academy Web Platform
 
-Platform web interaktif dan portal edukasi modern untuk program pembelajaran praktikal **Micell Academy: Blueprint Keluar Dari Gaji UMR 3.0**. Dirancang dengan estetika *Obsidian Charcoal & Neon Green*, performa tinggi, animasi halus (*smooth scrolling*), serta navigasi modular tanpa popup berlebih.
+Portal edukasi modern dan platform pembelajaran digital untuk program pelatihan karir Micell Academy. Proyek ini memuat antarmuka pengguna interaktif, pemutar materi video, katalog artikel edukasi, serta formulir pengumpulan data calon peserta.
 
----
+## Fitur Utama
 
-## 🌟 Fitur Utama
+1. Halaman Beranda Interaktif
+Memuat tata letak visual modern, pemutar rekaman audio bersuara asli dari mentor, simulasi kalkulator target penghasilan, perbandingan transformasi karir, notifikasi aktivitas pendaftaran waktu nyata, serta dua pilihan paket pembelajaran.
 
-### 1. Landing Page Interaktif & Berkonversi Tinggi
-* **Hero Section Sinematik:** Wallpaper latar foto bergradasi halus menyatu dengan grid signature, judul berorientasi dampak, dan *Founder Audio Player* dengan visualisasi waveform.
-* **Auto-Hide Header Navigasi:** Navbar pintar yang otomatis tersembunyi saat scroll ke bawah dan muncul seketika saat scroll ke atas.
-* **Income Simulator Calculator:** Kalkulator interaktif untuk menghitung potensi percepatan finansial dan nilai jam kerja riil.
-* **Before vs After Transformation:** Komponen visual interaktif membandingkan kondisi kerja konvensional vs pekerja mandiri berdaya ungkit (*leverage*).
-* **Live Community Activity Ticker:** Ticker notifikasi aktivitas bergabung komunitas secara real-time di pojok kiri bawah.
-* **2-Tier Pricing Comparison:** Kartu perbandingan paket *Inner Circle Community* vs *Full Digital Workshop + VIP Community*.
-* **Lead Capture & Database Modal:** Formulir pendaftaran komunitas terintegrasi langsung ke sistem penyimpanan backend.
+2. Ruang Kelas dan Pemutar Materi
+Memuat silabus lengkap dengan delapan materi utama serta materi spreadsheet tambahan. Setiap materi memiliki halaman tersendiri dengan pemutar video, daftar penanda waktu bab, daftar periksa praktik yang tersimpan pada penyimpanan peramban lokal, dokumen pendukung yang dapat diunduh, serta daftar mentor pembimbing.
 
-### 2. Classroom & Video Player Mandiri (`/materi` & `/materi/:id`)
-* **Katalog Modul Lengkap:** 8 Modul Inti + Bonus Master Spreadsheet Toolkit dengan filter kategori cepat.
-* **Dedicated Standalone Pages:** Setiap modul memiliki halaman penuh tersendiri (bukan popup) dengan URL unik.
-* **Cinema Video Player Full HD:** Player video interaktif dengan kontrol kecepatan (*1x, 1.25x, 1.5x*), timeline scrubber, tombol ulang, dan tombol *Tandai Selesai*.
-* **Video Chapter Timestamps:** Daftar bab dengan penunjuk waktu yang dapat diklik langsung untuk melompat ke pembahasan tertentu.
-* **Interactive Action Checklist:** Daftar aksi praktik langkah-demi-langkah dengan status checklist tersimpan otomatis di browser (`localStorage`).
-* **Downloadable Assets:** Download langsung file kerja `.xlsx`, panduan `.pdf`, dan template dokumen kontrak.
-* **Mentor Directory & Jadwal Belajar:** Widget kalender belajar dan daftar profil instruktur terverifikasi.
+3. Pusat Bacaan dan Artikel
+Halaman editorial untuk membaca studi kasus serta panduan karir digital secara lengkap, dilengkapi tombol berbagi ke WhatsApp dan profil penulis.
 
-### 3. Insights & Editorial Blog Hub (`/blog` & `/blog/:id`)
-* **Halaman Artikel Editorial Penuh:** Tata letak bacaan majalah digital yang nyaman untuk studi kasus dan analisis karir.
-* **Quick Share:** Tombol sekali klik untuk berbagi artikel ke WhatsApp dan menyalin tautan.
-* **Author Card & Navigasi Runtut:** Bio penulis terverifikasi serta navigasi ke artikel sebelumnya dan selanjutnya.
+4. Integrasi Formulir Pendaftaran
+Formulir pendaftaran komunitas yang langsung terhubung ke sistem penyimpanan data backend sederhana berbasis PHP pada folder public api.
 
-### 4. Backend Ringan & Portabel (`public/api`)
-* **`leads.php`:** Endpoint penerima lead (Nama, WhatsApp, Email, Peminatan) yang otomatis menyimpan data ke file CSV berformat UTF-8 BOM (siap buka di Microsoft Excel & Google Sheets) dan JSON.
-* **`registrations.php`:** Endpoint pencatatan registrasi peserta program.
-* **`export-leads.php`:** Endpoint ekspor data lead secara aman.
-* **`.htaccess`:** Konfigurasi LiteSpeed / Apache lengkap dengan kompresi Gzip/Deflate, caching aset statis, proteksi direktori data, dan rewrite rules untuk Single Page Application (SPA).
+## Teknologi yang Digunakan
 
----
+1. React versi 18 dan Vite
+2. Tailwind CSS dan PostCSS
+3. Framer Motion untuk animasi tata letak
+4. Lenis untuk navigasi gulir layar halus
+5. Lucide React untuk ikon visual
+6. Sonner untuk notifikasi popup
+7. PHP native untuk endpoint penerima data
 
-## 🛠️ Tech Stack
-
-* **Frontend Framework:** [React 18](https://react.dev/) + [Vite 6](https://vitejs.dev/)
-* **Routing:** [React Router v7](https://reactrouter.com/)
-* **Styling:** [Tailwind CSS v3](https://tailwindcss.com/) + PostCSS + Autoprefixer
-* **Motion & Animation:** [Framer Motion](https://www.framer.com/motion/)
-* **Smooth Scrolling:** [Lenis](https://lenis.darkroom.engineering/)
-* **Icons:** [Lucide React](https://lucide.dev/) + Custom SVG Brand Icons (WhatsApp, Verified Seal, dll.)
-* **Notification / Toast:** [Sonner](https://sonner.emilkowal.ski/)
-* **Backend API:** Native PHP (Serverless / Shared Hosting / cPanel / VPS compatible)
-
----
-
-## 📁 Struktur Direktori
+## Struktur Proyek
 
 ```text
 MicelAcademyproject/
-├── public/
-│   ├── api/                     # Backend PHP endpoints (leads, registrations)
-│   ├── img/                     # Aset foto & thumbnail visual
-│   ├── .htaccess                # Konfigurasi Apache / LiteSpeed & SPA Rewriting
-│   └── favicon.svg              # Favicon resmi
-├── src/
-│   ├── components/
-│   │   ├── site/                # Komponen landing page (Hero, Nav, Reviews, dll.)
-│   │   └── ui/                  # Komponen UI dasar (Sonner Toaster)
-│   ├── data/
-│   │   ├── modulesData.js       # Database konten silabus & materi belajar
-│   │   └── articlesData.js      # Database artikel, studi kasus, & insights
-│   ├── pages/
-│   │   ├── HomePage.jsx         # Landing page utama
-│   │   ├── MateriPlayerPage.jsx # Indeks katalog Classroom
-│   │   ├── MateriDetailPage.jsx # Halaman materi mandiri + Video Player
-│   │   ├── BlogPage.jsx         # Indeks artikel Insights
-│   │   └── BlogDetailPage.jsx   # Halaman artikel editorial penuh
-│   ├── App.jsx                  # Main router & app container
-│   ├── App.css                  # Style kustom, efek neon & grid background
-│   ├── index.css                # Tailwind directives & base layers
-│   └── main.jsx                 # Entry point React
-├── index.html                   # HTML template
-├── package.json                 # Dependency & build scripts
-├── tailwind.config.js           # Konfigurasi tema & warna kustom
-└── vite.config.js               # Konfigurasi Vite bundler
+  public/
+    api/
+    img/
+    favicon.svg
+  src/
+    components/
+      site/
+      ui/
+    data/
+      modulesData.js
+      articlesData.js
+    pages/
+      HomePage.jsx
+      MateriPlayerPage.jsx
+      MateriDetailPage.jsx
+      BlogPage.jsx
+      BlogDetailPage.jsx
+    App.jsx
+    App.css
+    index.css
+    main.jsx
+  index.html
+  package.json
+  tailwind.config.js
+  vite.config.js
 ```
 
----
+## Panduan Menjalankan Proyek
 
-## 🚀 Memulai (Local Development)
-
-### 1. Prasyarat
-* Node.js v18.0 atau lebih tinggi
-* npm atau pnpm / yarn
-
-### 2. Instalasi Dependensi
+1. Pasang dependensi proyek
 ```bash
-git clone https://github.com/YerikhoArfensiasEffendi/MicelAcademyproject.git
-cd MicelAcademyproject
 npm install
 ```
 
-### 3. Menjalankan Server Development
+2. Jalankan server lokal pengembangan
 ```bash
 npm run dev
 ```
-Buka browser di `http://localhost:5173` (atau port yang ditampilkan di terminal).
 
-### 4. Build untuk Produksi
+3. Lakukan kompilasi untuk produksi
 ```bash
 npm run build
 ```
-Hasil build yang optimal dan siap deploy akan dihasilkan di folder `dist/`.
 
-### 5. Preview Hasil Build
+4. Tinjau hasil kompilasi
 ```bash
 npm run preview
 ```
 
----
+## Penerapan ke Server
 
-## 🌐 Panduan Deployment
+Kompilasi kode menggunakan perintah npm run build lalu salin berkas di dalam folder hasil kompilasi ke folder publik server web hosting yang mendukung Apache atau LiteSpeed.
 
-### Shared Hosting / cPanel / LiteSpeed:
-1. Jalankan `npm run build`.
-2. Unggah seluruh isi folder `dist/` ke direktori `public_html` domain Anda.
-3. Pastikan file `.htaccess` ikut terunggah agar routing SPA (`/materi`, `/materi/:id`, `/blog`, dll.) berjalan mulus tanpa error 404.
-4. Pastikan folder `public_html/api/` memiliki hak akses tulis (*write permission*) untuk menyimpan file data leads.
+## Lisensi
 
----
-
-## 📄 Lisensi
-Hak Cipta © 2026 Micell Academy. Seluruh hak cipta dilindungi undang-undang.
+Proyek ini didistribusikan menggunakan Lisensi MIT. Keterangan lengkap dapat dilihat pada berkas LICENSE.

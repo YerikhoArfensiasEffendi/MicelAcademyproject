@@ -1,7 +1,15 @@
 {
-  "name": "micell-academy-keluar-umr",
+  "name": "micel-academy-project",
   "private": true,
   "version": "1.0.0",
+  "description": "Website resmi Micell Academy untuk platform edukasi dan masterclass digital",
+  "author": "Yerikho Arfensias Effendi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YerikhoArfensiasEffendi/MicelAcademyproject.git"
+  },
+  "homepage": "https://github.com/YerikhoArfensiasEffendi/MicelAcademyproject",
   "type": "module",
   "scripts": {
     "dev": "vite",
